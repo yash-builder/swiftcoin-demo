@@ -1,0 +1,120 @@
+<div class="component-transaction-table">
+  <div class="transaction-table">
+    <div class="transaction-header">
+      <span class="header-date">Date & Time</span>
+      <span class="header-details">Details</span>
+      <span class="header-hash">Transaction Hash</span>
+      <span class="header-amount">Amount</span>
+      <span class="header-token">Token</span>
+      <span class="header-to">To</span>
+      <span class="header-remark">Remark</span>
+      <span class="header-status">Status</span>
+    </div>
+
+    <div class="transaction-rows">
+      <!-- Example rows (can be replaced dynamically) -->
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">SwiftVault Subscription</div>
+        <div class="transaction-hash">-</div>
+        <div class="transaction-amount negative">100</div>
+        <div class="transaction-token">
+          <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F805beace7055422bbc56572d83e1b45e" alt="USDT" class="token-icon" />
+          <span>USDT</span>
+        </div>
+        <div class="transaction-to">-</div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge success">Success</span></div>
+      </div>
+
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">Reward from SwiftEarn Wallet</div>
+        <div class="transaction-hash">-</div>
+        <div class="transaction-amount positive">100</div>
+        <div class="transaction-token">
+          <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F805beace7055422bbc56572d83e1b45e" alt="USDT" class="token-icon" />
+          <span>USDT</span>
+        </div>
+        <div class="transaction-to">-</div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge success">Success</span></div>
+      </div>
+
+      <!-- More rows... keep existing static rows as examples -->
+
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">Receive from SwiftBot Wallet</div>
+        <div class="transaction-hash">-</div>
+        <div class="transaction-amount positive">100</div>
+        <div class="transaction-token"><img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fba0f965f02d94f85af36678717e9d1e4" alt="BTC" class="token-icon" /><span>BTC</span></div>
+        <div class="transaction-to">-</div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge success">Success</span></div>
+      </div>
+
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">Send</div>
+        <div class="transaction-hash"><span>0xAb...ec9B</span></div>
+        <div class="transaction-amount negative">100</div>
+        <div class="transaction-token"><img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F805beace7055422bbc56572d83e1b45e" alt="USDT" class="token-icon" /><span>USDT</span></div>
+        <div class="transaction-to"><span>0xAb...ec9B</span></div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge failed">Failed</span></div>
+      </div>
+
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">Reward from SwiftEarn Wallet</div>
+        <div class="transaction-hash">-</div>
+        <div class="transaction-amount positive">100</div>
+        <div class="transaction-token"><img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F805beace7055422bbc56572d83e1b45e" alt="USDT" class="token-icon" /><span>USDT</span></div>
+        <div class="transaction-to">-</div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge success">Success</span></div>
+      </div>
+
+      <div class="transaction-row">
+        <div class="transaction-date">26/09/2026, 14:35:26</div>
+        <div class="transaction-details">Send</div>
+        <div class="transaction-hash"><span>0xAb...ec9B</span></div>
+        <div class="transaction-amount negative">100</div>
+        <div class="transaction-token"><img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fba0f965f02d94f85af36678717e9d1e4" alt="BNB" class="token-icon" /><span>BNB</span></div>
+        <div class="transaction-to"><span>0xAb...ec9B</span></div>
+        <div class="transaction-remark">-</div>
+        <div class="transaction-status"><span class="status-badge success">Success</span></div>
+      </div>
+
+    </div>
+
+    <div class="transaction-pagination">
+      <div class="pagination-info">
+        <span>Showing</span>
+        <div class="pagination-dropdown" role="button" tabindex="0" aria-haspopup="listbox">
+          <span class="pagination-selected">10</span>
+          <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F8ab71b115447409e86b970464ab78c88" alt="Dropdown" class="pagination-dropdown-icon" />
+          <div class="pagination-dropdown-menu" role="listbox" aria-hidden="true">
+            <div class="pagination-option" data-value="10" role="option">10</div>
+            <div class="pagination-option" data-value="25" role="option">25</div>
+            <div class="pagination-option" data-value="50" role="option">50</div>
+            <div class="pagination-option" data-value="100" role="option">100</div>
+          </div>
+        </div>
+        <span>out of 512</span>
+      </div>
+
+      <div class="pagination-controls">
+        <button class="pagination-btn disabled"><img src="/icons/arrow-right.svg" alt="Previous" class="pagination-arrow left" /></button>
+        <button class="pagination-btn active">1</button>
+        <button class="pagination-btn">2</button>
+        <button class="pagination-btn">3</button>
+        <span class="pagination-ellipsis">...</span>
+        <button class="pagination-btn">4</button>
+        <button class="pagination-btn"><img src="/icons/arrow-right.svg" alt="Next" class="pagination-arrow" /></button>
+      </div>
+    </div>
+
+  </div>
+</div>

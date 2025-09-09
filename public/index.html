@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwiftCoin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+  </head>
+  <body>
+    <!-- Notification Overlay -->
+    <div class="notification-overlay" id="notification-overlay"></div>
+
+    <!-- Switch Account Modal Overlay -->
+    <div class="modal-overlay" id="switch-account-overlay">
+      <div class="switch-account-modal" id="switch-account-modal">
+        <div class="modal-header">
+          <div class="modal-title-section">
+            <h2 class="modal-title">Switch Account</h2>
+            <p class="modal-subtitle">Select an account to switch to:</p>
+          </div>
+          <button class="modal-close" id="modal-close">
+            <img src="/icons/close.svg" alt="Close" />
+          </button>
+        </div>
+
+        <div class="current-account">
+          <div class="account-row">
+            <div class="account-avatar">
+              <div class="avatar-circle-modal">BY</div>
+            </div>
+            <div class="account-info">
+              <div class="account-email">beth***e@gmail.com</div>
+              <div class="account-uid">UID: 66235224</div>
+            </div>
+            <div class="current-badge">
+              <span>Current</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="other-accounts-section">
+          <div class="other-accounts-header">
+            <h3 class="other-accounts-title">Other Accounts</h3>
+            <button class="manage-button">
+              <span>Manage</span>
+              <img src="/icons/arrow-right.svg" alt="Arrow" />
+            </button>
+          </div>
+
+          <div class="other-accounts-list">
+            <div class="account-row">
+              <div class="account-avatar">
+                <div class="avatar-circle-modal">OB</div>
+              </div>
+              <div class="account-info">
+                <div class="account-email">ol***st@gmail.com</div>
+                <div class="account-uid">UID: 4521654235</div>
+              </div>
+              <button class="switch-button">
+                <span>Switch</span>
+              </button>
+            </div>
+
+            <div class="account-row">
+              <div class="account-avatar">
+                <div class="avatar-circle-modal">RH</div>
+              </div>
+              <div class="account-info">
+                <div class="account-email">rl***51@gmail.com</div>
+                <div class="account-uid">UID: 15302849</div>
+              </div>
+              <button class="switch-button">
+                <span>Switch</span>
+              </button>
+            </div>
+
+            <div class="account-row">
+              <div class="account-avatar">
+                <div class="avatar-circle-modal">TY</div>
+              </div>
+              <div class="account-info">
+                <div class="account-email">te***ng@gmail.com</div>
+                <div class="account-uid">UID: 49216529</div>
+              </div>
+              <button class="switch-button">
+                <span>Switch</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-container">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar">
+        <div class="sidebar-content">
+          <div class="sidebar-header">
+            <div class="logo">
+              <svg width="146" height="35" viewBox="0 0 146 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.5664 34.2598C27.027 34.2598 34.6964 26.5905 34.6964 17.1299C34.6964 7.66933 27.027 0 17.5664 0C8.10585 0 0.436523 7.66933 0.436523 17.1299C0.436523 26.5905 8.10585 34.2598 17.5664 34.2598Z" fill="#51BE9B"/>
+                <path d="M29.8183 17.3674C29.828 17.5633 29.7301 17.7493 29.5538 17.8571L14.0595 27.279C14.3044 26.8873 14.5002 26.4367 14.6178 25.9666C14.843 25.0264 14.7843 23.6356 13.1878 22.3134C13.1487 22.284 9.69133 19.7865 9.89701 14.8307C9.9068 14.6446 10.0341 14.5565 10.0929 14.5271C10.1223 14.5075 10.181 14.4879 10.2594 14.4879C10.3182 14.4879 10.3769 14.4977 10.4455 14.5467L15.607 17.8669C17.4091 19.2185 18.8684 19.9726 19.0153 20.051C19.1818 20.1293 19.3777 20.0706 19.4659 19.9138C19.554 19.7473 19.505 19.5515 19.3483 19.4535L16.2436 17.4555C13.3739 15.3302 9.46607 11.5986 8.9078 6.74076C8.89801 6.54487 9.01554 6.45673 9.06451 6.41755C9.17225 6.34899 9.29957 6.3392 9.4073 6.39796L29.5244 16.9071C29.7007 16.9952 29.8085 17.1715 29.8183 17.3674Z" fill="white"/>
+                <path d="M8.80994 26.9471L12.8745 24.528C13.2173 24.3223 13.6678 24.5182 13.7462 24.9197C13.8931 25.7424 13.8539 27.0451 12.4534 27.9363C11.4837 28.5142 9.8873 28.426 8.8883 27.9853C8.43777 27.7894 8.39859 27.192 8.80994 26.9471Z" fill="white"/>
+                <path d="M48.9253 12.2403L48.6707 13.7486C48.3671 13.5233 48.0145 13.347 47.6129 13.2099C47.2114 13.0728 46.8588 12.9944 46.5552 12.9944C46.2124 12.9944 45.9283 13.0826 45.7031 13.2589C45.4778 13.4352 45.3603 13.6604 45.3603 13.9347C45.3603 14.1012 45.4288 14.2579 45.5562 14.4244C45.6835 14.5909 46.0948 14.8749 46.7706 15.2862C47.4562 15.6976 47.9166 16.0992 48.1516 16.4909C48.3867 16.8827 48.5042 17.294 48.5042 17.7152C48.5042 18.4693 48.2398 19.0962 47.7207 19.5957C47.2016 20.0952 46.4964 20.34 45.6051 20.34C44.4788 20.34 43.5092 20.0658 42.6963 19.5271L42.9705 18.0384C43.3329 18.3028 43.7443 18.5085 44.1948 18.675C44.6453 18.8317 45.0469 18.9199 45.3897 18.9199C45.7618 18.9199 46.0557 18.8317 46.2809 18.6554C46.5062 18.4791 46.6139 18.2539 46.6139 17.9698C46.6139 17.774 46.5454 17.5781 46.3985 17.3724C46.2516 17.1667 45.8402 16.8631 45.1546 16.4322C44.469 16.011 44.0185 15.6192 43.803 15.2569C43.5876 14.8945 43.4798 14.5223 43.4798 14.1403C43.4798 13.4058 43.7638 12.7887 44.3319 12.299C44.9 11.8093 45.6149 11.5547 46.4768 11.5547C47.3485 11.5645 48.1614 11.7897 48.9253 12.2403Z" fill="#242E2D"/>
+                <path d="M64.8399 14.5312L61.598 20.3196H60.5109L59.9036 17.3715L58.2582 20.3196H57.2004L55.7705 14.5312H57.4061L58.0819 17.8319L59.7861 14.5312H60.8047L61.4119 17.8319L63.0671 14.5312H64.8399Z" fill="#242E2D"/>
+                <path d="M73.6069 14.5345L72.8038 20.2249H71.1094L71.9125 14.5345H73.6069ZM72.079 12.9576C72.079 12.7128 72.1671 12.5071 72.3336 12.3406C72.5099 12.1741 72.7156 12.0859 72.9507 12.0859C73.1955 12.0859 73.4012 12.1741 73.5775 12.3406C73.744 12.5071 73.8321 12.7226 73.8321 12.9576C73.8321 13.2025 73.744 13.4081 73.5775 13.5844C73.4012 13.7509 73.1955 13.8391 72.9507 13.8391C72.7058 13.8391 72.5001 13.7509 72.3336 13.5844C72.1671 13.4081 72.079 13.2025 72.079 12.9576Z" fill="#242E2D"/>
+                <path d="M85.9864 11.8485L85.8003 13.2099C85.4379 13.0238 85.1245 12.9357 84.8503 12.9357C84.1059 12.9357 83.6946 13.4645 83.6162 14.5223H84.7034L84.5271 15.776H83.4204L82.4507 22.7102H80.7661L81.7456 15.776H80.5898L80.7661 14.5223H81.9218C82.0394 13.5527 82.3332 12.8181 82.8131 12.3088C83.293 11.8093 83.9003 11.5547 84.625 11.5547C85.056 11.5645 85.5065 11.6624 85.9864 11.8485Z" fill="#242E2D"/>
+                <path d="M94.1843 13.3281L93.9492 14.523H95.2029L94.9776 15.7767H93.7338L93.4008 17.618C93.3714 17.7747 93.3616 17.9216 93.3616 18.0587C93.3616 18.5582 93.5281 18.8128 93.8709 18.8128C94.0766 18.8128 94.3998 18.6953 94.8503 18.47V19.9587C94.3508 20.2036 93.8709 20.3211 93.391 20.3211C92.8425 20.3211 92.4018 20.1448 92.0884 19.802C91.7749 19.4495 91.6182 18.9989 91.6182 18.4504C91.6182 18.2839 91.6378 18.1077 91.6672 17.951L92.0688 15.7864H90.9229L91.1383 14.5328H92.2842L92.4899 13.3379H94.1843V13.3281Z" fill="#242E2D"/>
+                <path d="M110.177 11.8799L109.874 13.4567C109.198 13.2511 108.502 13.1433 107.807 13.1433C106.651 13.1433 105.76 13.4763 105.114 14.1325C104.477 14.7887 104.154 15.5723 104.154 16.4635C104.154 17.1589 104.379 17.7172 104.81 18.1285C105.251 18.5399 105.848 18.7456 106.593 18.7456C107.513 18.7456 108.551 18.4126 109.697 17.7466L109.433 19.6466C108.414 20.0971 107.415 20.3224 106.426 20.3224C105.182 20.3224 104.183 19.96 103.419 19.2353C102.655 18.5105 102.273 17.5703 102.273 16.4048C102.273 14.9846 102.793 13.8191 103.831 12.9083C104.869 11.9974 106.211 11.5469 107.856 11.5469C108.581 11.5665 109.355 11.6644 110.177 11.8799Z" fill="#242E2D"/>
+                <path d="M120.168 14.4453C121 14.4453 121.676 14.6902 122.195 15.1897C122.724 15.6892 122.988 16.3258 122.988 17.1289C122.988 18.03 122.675 18.7939 122.058 19.4109C121.431 20.028 120.667 20.3414 119.756 20.3414C118.953 20.3414 118.268 20.0769 117.719 19.548C117.171 19.0192 116.887 18.3728 116.887 17.6088C116.887 16.7469 117.21 16.0124 117.856 15.3855C118.503 14.7489 119.276 14.4453 120.168 14.4453ZM119.776 18.9604C120.207 18.9604 120.56 18.7645 120.824 18.3728C121.098 17.981 121.235 17.55 121.235 17.0701C121.235 16.698 121.128 16.3943 120.922 16.1593C120.716 15.934 120.442 15.8165 120.099 15.8165C119.649 15.8165 119.286 16.0222 119.032 16.4237C118.777 16.8253 118.64 17.2464 118.64 17.6872C118.64 18.0691 118.757 18.3728 118.983 18.6078C119.208 18.8429 119.472 18.9604 119.776 18.9604Z" fill="#242E2D"/>
+                <path d="M132.625 14.5345L131.822 20.2249H130.128L130.931 14.5345H132.625ZM131.098 12.9576C131.098 12.7128 131.186 12.5071 131.352 12.3406C131.519 12.1741 131.734 12.0859 131.969 12.0859C132.214 12.0859 132.42 12.1741 132.596 12.3406C132.763 12.5071 132.851 12.7226 132.851 12.9576C132.851 13.2025 132.763 13.4081 132.596 13.5844C132.43 13.7509 132.214 13.8391 131.969 13.8391C131.724 13.8391 131.519 13.7509 131.352 13.5844C131.186 13.4081 131.098 13.2025 131.098 12.9576Z" fill="#242E2D"/>
+                <path d="M142.165 14.5354L142.077 15.1819C142.704 14.6921 143.351 14.4375 144.017 14.4375C144.516 14.4375 144.898 14.5942 145.162 14.8978C145.427 15.2014 145.564 15.6324 145.564 16.1906C145.564 16.3571 145.554 16.5236 145.525 16.6999L145.035 20.216H143.341L143.821 16.8273C143.84 16.7293 143.84 16.6314 143.84 16.5334C143.84 15.9752 143.664 15.6911 143.311 15.6911C142.91 15.6911 142.43 15.985 141.881 16.5628L141.362 20.216H139.668L140.471 14.5256H142.165V14.5354Z" fill="#242E2D"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="sidebar-scroll">
+            <div class="sidebar-nav">
+            <div class="nav-item">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9.12024 2.28906C9.40024 2.28906 9.62024 2.50906 9.62024 2.78906V6.53906C9.62024 6.81906 9.40024 7.03906 9.12024 7.03906H2.49023C2.21023 7.03906 1.99023 6.81906 1.99023 6.53906V2.78906C1.99023 2.50906 2.21023 2.28906 2.49023 2.28906H9.12024ZM9.12024 0.789062H2.49023C1.39023 0.789062 0.490234 1.68906 0.490234 2.78906V6.53906C0.490234 7.63906 1.39023 8.53906 2.49023 8.53906H9.12024C10.2202 8.53906 11.1202 7.63906 11.1202 6.53906V2.78906C11.1202 1.68906 10.2202 0.789062 9.12024 0.789062Z" fill="white"/>
+                  <path d="M9.12024 10.3594H2.49023C1.38566 10.3594 0.490234 11.2548 0.490234 12.3594V21.7294C0.490234 22.8339 1.38566 23.7294 2.49023 23.7294H9.12024C10.2248 23.7294 11.1202 22.8339 11.1202 21.7294V12.3594C11.1202 11.2548 10.2248 10.3594 9.12024 10.3594Z" fill="white"/>
+                  <path d="M21.5099 17.4844C21.7899 17.4844 22.0099 17.7044 22.0099 17.9844V21.7344C22.0099 22.0144 21.7899 22.2344 21.5099 22.2344H14.8799C14.5999 22.2344 14.3799 22.0144 14.3799 21.7344V17.9844C14.3799 17.7044 14.5999 17.4844 14.8799 17.4844H21.5099ZM21.5099 15.9844H14.8799C13.7799 15.9844 12.8799 16.8844 12.8799 17.9844V21.7344C12.8799 22.8344 13.7799 23.7344 14.8799 23.7344H21.5099C22.6099 23.7344 23.5099 22.8344 23.5099 21.7344V17.9844C23.5099 16.8844 22.6099 15.9844 21.5099 15.9844Z" fill="white"/>
+                  <path d="M14.8895 14.1484L21.5195 14.1484C22.6241 14.1484 23.5195 13.253 23.5195 12.1484V2.77844C23.5195 1.67387 22.6241 0.778438 21.5195 0.778438L14.8895 0.778438C13.785 0.778438 12.8895 1.67387 12.8895 2.77844L12.8895 12.1484C12.8895 13.253 13.785 14.1484 14.8895 14.1484Z" fill="white"/>
+                </svg>
+              </div>
+              <span>Dashboard</span>
+            </div>
+
+            <div class="nav-item has-dropdown" data-dropdown="wallet">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1.05957 8.205V4.885C1.05957 3.915 1.84957 3.125 2.82957 3.125H15.2696C16.2496 3.125 17.0296 3.915 17.0296 4.885V6.445" stroke="#165043" stroke-width="1.5" stroke-miterlimit="10"/>
+                  <path d="M21.4403 7.40625C21.7203 7.40625 21.9403 7.62625 21.9403 7.90625V20.3962C21.9403 20.6762 21.7203 20.8962 21.4403 20.8962H2.32031C2.04031 20.8962 1.82031 20.6762 1.82031 20.3962V7.90625C1.82031 7.62625 2.04031 7.40625 2.32031 7.40625H21.4403ZM21.4403 5.90625H2.32031C1.22031 5.90625 0.320312 6.80625 0.320312 7.90625V20.3962C0.320312 21.4963 1.22031 22.3962 2.32031 22.3962H21.4403C22.5403 22.3962 23.4403 21.4963 23.4403 20.3962V7.90625C23.4403 6.80625 22.5403 5.90625 21.4403 5.90625Z" fill="#165043"/>
+                  <path d="M21.87 11.9375V15.6175H15.5V11.9375H21.87ZM22.37 10.4375H15C14.45 10.4375 14 10.8875 14 11.4375V16.1175C14 16.6675 14.45 17.1175 15 17.1175H22.37C22.92 17.1175 23.37 16.6675 23.37 16.1175V11.4375C23.37 10.8875 22.92 10.4375 22.37 10.4375Z" fill="#165043"/>
+                </svg>
+              </div>
+              <span>Wallet</span>
+              <svg class="dropdown-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.41421 9.25781C7.52331 9.25781 7.07714 10.335 7.70711 10.9649L11.2929 14.5507C11.6834 14.9412 12.3166 14.9412 12.7071 14.5507L16.2929 10.9649C16.9229 10.335 16.4767 9.25781 15.5858 9.25781H8.41421Z" fill="#165043"/>
+              </svg>
+            </div>
+
+            <!-- Wallet Submenu -->
+            <div class="nav-submenu" id="wallet-submenu">
+              <a class="submenu-item" href="#/wallet/swiftwallet"><span>SwiftWallet</span></a>
+              <a class="submenu-item" href="#/wallet/swiftbot"><span>SwiftBot</span></a>
+              <a class="submenu-item" href="#/wallet/swiftearn"><span>SwiftEarn</span></a>
+              <a class="submenu-item active" href="#/wallet/swiftinvest"><span>SwiftInvest</span></a>
+              <a class="submenu-item" href="#/wallet/swiftfuture"><span>SwiftFuture</span></a>
+            </div>
+
+            <div class="nav-item has-dropdown" data-dropdown="swiftbot">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15.1603 7.39062C17.6403 7.39062 19.6603 9.41062 19.6603 11.8906V19.6406C19.6603 19.9206 19.4403 20.1406 19.1603 20.1406H4.78027C4.50027 20.1406 4.28027 19.9206 4.28027 19.6406V11.8906C4.28027 9.41062 6.30027 7.39062 8.78027 7.39062H15.1603ZM15.1603 5.89062H8.78027C5.47027 5.89062 2.78027 8.58062 2.78027 11.8906V19.6406C2.78027 20.7406 3.68027 21.6406 4.78027 21.6406H19.1603C20.2603 21.6406 21.1603 20.7406 21.1603 19.6406V11.8906C21.1603 8.58062 18.4703 5.89062 15.1603 5.89062Z" fill="#6B7280"/>
+                  <path d="M12.0098 5.88813V3.82812" stroke="#6B7280" stroke-miterlimit="10"/>
+                  <path d="M12.0101 3.99094C12.6397 3.99094 13.1501 3.48054 13.1501 2.85094C13.1501 2.22133 12.6397 1.71094 12.0101 1.71094C11.3805 1.71094 10.8701 2.22133 10.8701 2.85094C10.8701 3.48054 11.3805 3.99094 12.0101 3.99094Z" fill="#6B7280"/>
+                  <path d="M16.8398 12.5382C16.8698 12.7082 16.7498 12.8782 16.5798 12.9082C15.7398 13.0282 14.9098 13.1082 14.0698 13.1582L12.8598 14.4182C12.8598 14.4182 12.7998 14.4682 12.7698 14.4882C12.6098 14.5682 12.4098 14.4982 12.3298 14.3382L11.2298 12.1082L10.2498 13.0682C10.1798 13.1382 10.0898 13.1682 9.99983 13.1682C8.96983 13.1082 8.08983 13.0082 7.36983 12.9082C7.19983 12.8882 7.07983 12.7282 7.09983 12.5582C7.11983 12.3782 7.27983 12.2482 7.45983 12.2682C8.26983 12.3782 9.07983 12.4582 9.88983 12.5082L11.0898 11.3382C11.1698 11.2582 11.2698 11.2282 11.3798 11.2482C11.4798 11.2582 11.5698 11.3282 11.6098 11.4182L12.7098 13.6382L13.6898 12.6082C13.7498 12.5582 13.8298 12.5182 13.9098 12.5182C14.9098 12.4582 15.7898 12.3682 16.4898 12.2682C16.6598 12.2482 16.8098 12.3682 16.8398 12.5382Z" fill="#6B7280"/>
+                  <path d="M9.67969 18.7656H14.2597" stroke="#6B7280" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span>SwiftBot</span>
+              <svg class="dropdown-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.41421 9.25781C7.52331 9.25781 7.07714 10.335 7.70711 10.9649L11.2929 14.5507C11.6834 14.9412 12.3166 14.9412 12.7071 14.5507L16.2929 10.9649C16.9229 10.335 16.4767 9.25781 15.5858 9.25781H8.41421Z" fill="#6B7280"/>
+              </svg>
+            </div>
+            <!-- SwiftBot Submenu -->
+            <div class="nav-submenu" id="swiftbot-submenu">
+              <a class="submenu-item" href="#/swiftbot/demo"><span>Demo Account</span></a>
+              <a class="submenu-item" href="#/swiftbot/dashboard"><span>Dashboard</span></a>
+              <a class="submenu-item" href="#/swiftbot/portfolio"><span>Portfolio</span></a>
+              <a class="submenu-item" href="#/swiftbot/performance"><span>Performance</span></a>
+              <a class="submenu-item" href="#/swiftbot/historical"><span>Historical Record</span></a>
+              <a class="submenu-item" href="#/swiftbot/apimanagement"><span>API Management</span></a>
+            </div>
+
+            <div class="nav-item has-dropdown" data-dropdown="swiftpay">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18.1836 5.69067V8.39939H15.4749V5.69067H18.1836ZM18.669 4.23438H14.9894C14.4554 4.23438 14.0186 4.67126 14.0186 5.20524V8.88482C14.0186 9.4188 14.4554 9.85569 14.9894 9.85569H18.669C19.203 9.85569 19.6399 9.4188 19.6399 8.88482V5.20524C19.6399 4.67126 19.203 4.23438 18.669 4.23438Z" fill="#6B7280"/>
+                  <path d="M15.6787 1.50781H22.2029V8.03203" stroke="#6B7280" stroke-width="1.4563" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.6787 22.4949H22.2029V15.9609" stroke="#6B7280" stroke-width="1.4563" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7.95098 1.50781H1.42676V8.03203" stroke="#6B7280" stroke-width="1.4563" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7.95098 22.4949H1.42676V15.9609" stroke="#6B7280" stroke-width="1.4563" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>SwiftPay</span>
+              <svg class="dropdown-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.41421 9.25781C7.52331 9.25781 7.07714 10.335 7.70711 10.9649L11.2929 14.5507C11.6834 14.9412 12.3166 14.9412 12.7071 14.5507L16.2929 10.9649C16.9229 10.335 16.4767 9.25781 15.5858 9.25781H8.41421Z" fill="#6B7280"/>
+              </svg>
+            </div>
+            <!-- SwiftPay Submenu -->
+            <div class="nav-submenu" id="swiftpay-submenu">
+              <a class="submenu-item" href="#/swiftpay/dynamic"><span>Dynamic Wallet</span></a>
+              <a class="submenu-item" href="#/swiftpay/fixed"><span>Fixed Wallet</span></a>
+              <a class="submenu-item" href="#/swiftpay/gas"><span>Gas Wallet</span></a>
+              <a class="submenu-item" href="#/swiftpay/orders"><span>Order Listing</span></a>
+              <a class="submenu-item" href="#/swiftpay/withdraw"><span>Withdraw API</span></a>
+              <a class="submenu-item" href="#/swiftpay/bulk"><span>Bulk Withdrawal</span></a>
+              <a class="submenu-item" href="#/swiftpay/report"><span>Report</span></a>
+              <a class="submenu-item" href="#/swiftpay/apifunding"><span>API Funding</span></a>
+            </div>
+
+            <div class="nav-item has-dropdown" data-dropdown="investment-products">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.27961 18.8516C5.55961 18.8516 5.77961 19.0716 5.77961 19.3516V19.7616H2.84961V19.3516C2.84961 19.0716 3.06961 18.8516 3.34961 18.8516H5.27961ZM5.27961 17.3516H3.34961C2.24961 17.3516 1.34961 18.2516 1.34961 19.3516V21.2616H7.27961V19.3516C7.27961 18.2516 6.37961 17.3516 5.27961 17.3516Z" fill="#6B7280"/>
+                  <path d="M12.8704 13.1641C13.1504 13.1641 13.3704 13.3841 13.3704 13.6641V19.7541H10.4404V13.6641C10.4404 13.3841 10.6604 13.1641 10.9404 13.1641H12.8704ZM12.8704 11.6641H10.9404C9.84043 11.6641 8.94043 12.5641 8.94043 13.6641V21.2541H14.8704V13.6641C14.8704 12.5641 13.9704 11.6641 12.8704 11.6641Z" fill="#6B7280"/>
+                  <path d="M20.5198 15.0391C20.7998 15.0391 21.0198 15.2591 21.0198 15.5391V19.7591H18.0898V15.5391C18.0898 15.2591 18.3098 15.0391 18.5898 15.0391H20.5198ZM20.5198 13.5391H18.5898C17.4898 13.5391 16.5898 14.4391 16.5898 15.5391V21.2591H22.5198V15.5391C22.5198 14.4391 21.6198 13.5391 20.5198 13.5391Z" fill="#6B7280"/>
+                  <path d="M0.540039 23.3047H23.46" stroke="#6B7280" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span>Investment Products</span>
+              <svg class="dropdown-icon" width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.41421 9.25781C7.52331 9.25781 7.07714 10.335 7.70711 10.9649L11.2929 14.5507C11.6834 14.9412 12.3166 14.9412 12.7071 14.5507L16.2929 10.9649C16.9229 10.335 16.4767 9.25781 15.5858 9.25781H8.41421Z" fill="#6B7280"/>
+              </svg>
+            </div>
+            <!-- Investment Products Submenu -->
+            <div class="nav-submenu" id="investment-products-submenu">
+              <a class="submenu-item" href="#/investment/swiftearn"><span>SwiftEarn</span></a>
+              <a class="submenu-item" href="#/investment/swiftinvest"><span>SwiftInvest</span></a>
+              <a class="submenu-item" href="#/investment/swiftfuture"><span>SwiftFuture</span></a>
+            </div>
+
+            <div class="nav-item">
+              <div class="nav-icon">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21.4098 4.125C21.6898 4.125 21.9098 4.345 21.9098 4.625V15.295H2.08984V4.625C2.08984 4.345 2.30984 4.125 2.58984 4.125H21.4198M21.4098 2.625H2.58984C1.48984 2.625 0.589844 3.525 0.589844 4.625V16.795H23.4198V4.625C23.4198 3.525 22.5198 2.625 21.4198 2.625H21.4098Z" fill="#6B7280"/>
+                  <path d="M23.4098 16.2188H0.589844V16.9188C0.589844 18.0188 1.48984 18.9188 2.58984 18.9188H21.4198C22.5198 18.9188 23.4198 18.0188 23.4198 16.9188V16.2188H23.4098Z" fill="#6B7280"/>
+                </svg>
+              </div>
+              <span>Tutorial</span>
+            </div>
+          </div>
+
+            <div class="support-section">
+          <div class="support-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.3409 32.1643C22.7417 32.4168 25.6282 31.1885 26.1589 30.9051C35.7992 25.7793 35.08 11.4996 24.9769 7.39102C14.4709 3.11752 3.84434 13.3051 7.78292 23.942C8.35176 25.4774 9.87176 27.0149 7.38206 27.7167C3.82991 28.7173 0.315889 26.1349 0.067537 22.4982C-0.180815 18.8616 0.0479574 14.4222 4.42348 13.4298C4.77179 13.3504 5.68894 13.3113 5.85279 13.1722C6.01664 13.033 6.65349 11.6377 6.86577 11.2925C12.7829 1.69027 26.7875 1.54703 32.9355 11.0029C33.1818 11.3811 33.9887 13.0413 34.1422 13.1711C34.306 13.3102 35.2242 13.3504 35.5715 13.4287C39.9378 14.4191 40.1923 18.8059 39.9274 22.4972C39.7224 25.3548 37.4687 27.7218 34.5843 27.9207C34.2473 27.9444 33.0818 27.8022 32.9334 27.8764C32.8283 27.929 31.7339 29.4562 31.4897 29.7272C29.4245 32.0294 26.7576 33.5823 23.7743 34.3861C23.529 34.4521 22.6871 34.5561 22.5676 34.6262C22.5026 34.6654 22.1739 35.3651 22.0389 35.5434C20.3747 37.7363 16.908 37.1808 16.1444 34.5417C15.0748 30.8443 19.9398 28.5164 22.1832 31.7975C22.244 31.8861 22.311 32.1437 22.3398 32.1623L22.3409 32.1643Z" fill="#51BE9B"/>
+              <path d="M19.5787 9.30619C24.1181 9.1073 28.3617 12.1133 29.6602 16.4527C31.9499 24.1042 25.0785 31.1323 17.4054 29.2238L13.1443 31.6383C12.2704 31.9 11.6016 31.4095 11.479 30.5366L12.5868 26.2868C6.75307 19.9987 10.9802 9.68438 19.5787 9.30619ZM16.8366 18.5498C15.7824 17.4997 14.0583 19.0197 15.0528 20.213C16.107 21.4775 18.033 19.7431 16.8366 18.5498ZM19.8168 18.219C18.4699 18.4169 18.4843 20.4109 19.7209 20.6067C21.7273 20.9241 21.5913 17.9583 19.8168 18.219ZM24.8714 18.5498C23.8193 17.5018 22.089 19.0135 23.0876 20.213C24.1418 21.4775 26.0678 19.7431 24.8714 18.5498Z" fill="#51BE9B"/>
+            </svg>
+          </div>
+          <div class="support-content">
+            <h3>Need Support?</h3>
+            <p>Contact our customer support for quick assistance.</p>
+          </div>
+          <button class="contact-btn">Contact Now</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+          <h1>Dashboard</h1>
+          <div class="header-controls">
+            <div class="user-avatar" id="user-avatar">
+              <div class="avatar-circle">BY</div>
+              <div class="notification-badge"></div>
+
+              <!-- Profile Dropdown -->
+              <div class="profile-dropdown" id="profile-dropdown">
+                <div class="profile-user-info">
+                  <div class="profile-avatar-section">
+                    <div class="profile-avatar">
+                      <div class="profile-avatar-circle">BY</div>
+                      <span class="verify-badge" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4.16667 6.25L2.91667 5L2.5 5.41667L4.16667 7.08333L7.5 3.75L7.08333 3.33333L4.16667 6.25Z" fill="#FFF"/>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="profile-details">
+                      <div class="profile-email">beth***e@gmail.com</div>
+                      <div class="profile-uid-row">
+                        <span class="uid-label">UID:</span>
+                        <span class="uid-value">66235224</span>
+                        <div class="copy-icon">
+                          <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F63900b9078c3b18cf17e100f282f41b1fecb9d82" alt="Copy" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-menu">
+                  <div class="profile-menu-item">
+                    <img src="/icons/profile-settings.svg" alt="Profile Settings" class="menu-icon" />
+                    <span>Profile Settings</span>
+                  </div>
+                  <div class="profile-menu-item">
+                    <img src="/icons/identification.svg" alt="Identification" class="menu-icon" />
+                    <span>Identification</span>
+                  </div>
+                  <div class="profile-menu-item">
+                    <img src="/icons/referral.svg" alt="Referral" class="menu-icon" />
+                    <span>Referral</span>
+                  </div>
+
+                  <div class="profile-menu-separator"></div>
+
+                  <div class="profile-menu-item" id="switch-account-trigger">
+                    <img src="/icons/switch-account.svg" alt="Switch Account" class="menu-icon" />
+                    <span>Switch Account</span>
+                  </div>
+                  <div class="profile-menu-item">
+                    <img src="/icons/logout.svg" alt="Log Out" class="menu-icon" />
+                    <span>Log Out</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="control-icons">
+              <div class="control-icon" id="notification-bell">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.55566 17.5C8.70195 17.7533 8.91234 17.9637 9.1657 18.11C9.41906 18.2563 9.70645 18.3333 9.999 18.3333C10.2915 18.3333 10.5789 18.2563 10.8323 18.11C11.0857 17.9637 11.296 17.7533 11.4423 17.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.7187 12.7691C2.60984 12.8884 2.538 13.0368 2.51191 13.1962C2.48583 13.3556 2.50663 13.5191 2.57179 13.6669C2.63695 13.8147 2.74365 13.9404 2.87891 14.0286C3.01418 14.1169 3.17218 14.1639 3.3337 14.1641H16.667C16.8285 14.1641 16.9866 14.1172 17.1219 14.0292C17.2573 13.9411 17.3641 13.8155 17.4294 13.6678C17.4948 13.5201 17.5158 13.3566 17.4899 13.1972C17.464 13.0378 17.3924 12.8893 17.2837 12.7699C16.1754 11.6274 15.0004 10.4132 15.0004 6.66406C15.0004 5.33798 14.4736 4.06621 13.5359 3.12853C12.5982 2.19085 11.3265 1.66406 10.0004 1.66406C8.67429 1.66406 7.40252 2.19085 6.46483 3.12853C5.52715 4.06621 5.00037 5.33798 5.00037 6.66406C5.00037 10.4132 3.82453 11.6274 2.7187 12.7691Z" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notification-dropdown">
+                  <div class="notification-container">
+                    <div class="notification-filter">
+                      <div class="search-container">
+                        <input type="text" placeholder="Search Transaction" class="search-input" />
+                        <div class="search-icon">
+                          <img src="/icons/search.svg" alt="Search" />
+                        </div>
+                      </div>
+                      <div class="filter-icon">
+                        <img src="/icons/filter.svg" alt="Filter" />
+                      </div>
+                    </div>
+
+                    <div class="notification-list">
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title accent">Successful Transfer Completed</span>
+                          <span class="notification-time">03:45PM</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item highlighted">
+                        <div class="notification-header">
+                          <span class="notification-title">Payment Received</span>
+                          <span class="notification-time">03:45PM</span>
+                        </div>
+                        <div class="notification-description">You've received a payment of 70 USDT.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Successful Transfer Completed</span>
+                          <span class="notification-time">Sept 19</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">New Feature: SwiftCard</span>
+                          <span class="notification-time">Sept 17</span>
+                        </div>
+                        <div class="notification-description">Explore our new Crypto Debit Card</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Successful Transfer Completed</span>
+                          <span class="notification-time">Sept 14</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Payment Received</span>
+                          <span class="notification-time">Sept 14</span>
+                        </div>
+                        <div class="notification-description">You've received a payment of 70 USDT.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Successful Transfer Completed</span>
+                          <span class="notification-time">Sept 13</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">New Feature: SwiftCard</span>
+                          <span class="notification-time">Sept 12</span>
+                        </div>
+                        <div class="notification-description">Explore our new Crypto Debit Card...</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Successful Transfer Completed</span>
+                          <span class="notification-time">Sept 14</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Payment Received</span>
+                          <span class="notification-time">Sept 14</span>
+                        </div>
+                        <div class="notification-description">You've received a payment of 70 USDT.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">Successful Transfer Completed</span>
+                          <span class="notification-time">Sept 13</span>
+                        </div>
+                        <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+                      </div>
+
+                      <div class="notification-item">
+                        <div class="notification-header">
+                          <span class="notification-title">New Feature: SwiftCard</span>
+                          <span class="notification-time">Sept 12</span>
+                        </div>
+                        <div class="notification-description">Explore our new Crypto Debit Card...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="control-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 12.5V2.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5.83301 8.33594L9.99967 12.5026L14.1663 8.33594" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="control-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_10013_17145)">
+                    <path d="M10.0003 13.3307C11.8413 13.3307 13.3337 11.8383 13.3337 9.9974C13.3337 8.15645 11.8413 6.66406 10.0003 6.66406C8.15938 6.66406 6.66699 8.15645 6.66699 9.9974C6.66699 11.8383 8.15938 13.3307 10.0003 13.3307Z" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 1.66406V3.33073" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 16.6641V18.3307" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.1084 4.10938L5.2834 5.28438" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14.7168 14.7188L15.8918 15.8937" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.66699 10H3.33366" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.667 10H18.3337" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.2834 14.7188L4.1084 15.8937" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15.8918 4.10938L14.7168 5.28438" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_10013_17145">
+                      <rect width="20" height="20" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <div class="language-selector">
+                <span>EN</span>
+                <svg width="20" height="10" viewBox="0 0 20 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.9325 2H6.06752C5.6436 2 5.41202 2.49443 5.68341 2.82009L9.61589 7.53907C9.81579 7.77894 10.1842 7.77894 10.3841 7.53907L14.3166 2.82009C14.588 2.49443 14.3564 2 13.9325 2Z" fill="#165043" stroke="#165043" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-width">
+        <!-- Crypto Cards Grid -->
+        <div class="crypto-cards-grid">
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="crypto-info">
+                <div class="crypto-icon btc"></div>
+                <div class="crypto-details">
+                  <div class="crypto-name">Bitcoin</div>
+                  <div class="crypto-symbol">BTC</div>
+                </div>
+              </div>
+              <div class="trend-indicator positive">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.0094 10.4847L11.6019 8.07719L10.1319 6.59969C9.50944 5.97719 8.49694 5.97719 7.87444 6.59969L3.98944 10.4847C3.47944 10.9947 3.84694 11.8647 4.55944 11.8647H8.76694H13.4394C14.1594 11.8647 14.5194 10.9947 14.0094 10.4847Z" fill="#51BE9B"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="card-stats">
+                <div class="change-badge positive">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.66699 4.67188H11.3337V11.3385" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.66699 11.3385L11.3337 4.67188" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>+0.25%</span>
+                </div>
+                <div class="price">$14,291</div>
+              </div>
+              <div class="mini-chart">
+                <svg width="117" height="51" viewBox="0 0 117 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 49.25L8.5 26.25L17 36.75L22 19.25L31 36.75L44.5 2.75L57.5 26.25L72 19.25L83.5 30.75L93.5 6.25L101 19.25H108" stroke="#51BE9B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="crypto-info">
+                <div class="crypto-icon ltc"></div>
+                <div class="crypto-details">
+                  <div class="crypto-name">Litecoin</div>
+                  <div class="crypto-symbol">LTC</div>
+                </div>
+              </div>
+              <div class="trend-indicator negative">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.0094 10.4847L11.6019 8.07719L10.1319 6.59969C9.50944 5.97719 8.49694 5.97719 7.87444 6.59969L3.98944 10.4847C3.47944 10.9947 3.84694 11.8647 4.55944 11.8647H8.76694H13.4394C14.1594 11.8647 14.5194 10.9947 14.0094 10.4847Z" fill="#E53E3E"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="card-stats">
+                <div class="change-badge negative">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.3337 4.67188L4.66699 11.3385" stroke="#E53E3E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.3337 11.3385H4.66699V4.67188" stroke="#E53E3E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>-0.25%</span>
+                </div>
+                <div class="price">$14,291</div>
+              </div>
+              <div class="mini-chart">
+                <svg width="117" height="51" viewBox="0 0 117 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 49.25L8.5 26.25L17 36.75L22 19.25L31 36.75L44.5 2.75L57.5 26.25L72 19.25L83.5 30.75L93.5 6.25L101 19.25H108" stroke="#E53E3E" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="crypto-info">
+                <div class="crypto-icon ltc"></div>
+                <div class="crypto-details">
+                  <div class="crypto-name">Litecoin</div>
+                  <div class="crypto-symbol">LTC</div>
+                </div>
+              </div>
+              <div class="trend-indicator positive">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.0094 10.4847L11.6019 8.07719L10.1319 6.59969C9.50944 5.97719 8.49694 5.97719 7.87444 6.59969L3.98944 10.4847C3.47944 10.9947 3.84694 11.8647 4.55944 11.8647H8.76694H13.4394C14.1594 11.8647 14.5194 10.9947 14.0094 10.4847Z" fill="#51BE9B"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="card-stats">
+                <div class="change-badge positive">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.66699 4.67188H11.3337V11.3385" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.66699 11.3385L11.3337 4.67188" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>+0.25%</span>
+                </div>
+                <div class="price">$14,291</div>
+              </div>
+              <div class="mini-chart">
+                <svg width="117" height="51" viewBox="0 0 117 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 49.25L8.5 26.25L17 36.75L22 19.25L31 36.75L44.5 2.75L57.5 26.25L72 19.25L83.5 30.75L93.5 6.25L101 19.25H108" stroke="#51BE9B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="crypto-info">
+                <div class="crypto-icon ltc"></div>
+                <div class="crypto-details">
+                  <div class="crypto-name">Litecoin</div>
+                  <div class="crypto-symbol">LTC</div>
+                </div>
+              </div>
+              <div class="trend-indicator negative">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.0094 10.4847L11.6019 8.07719L10.1319 6.59969C9.50944 5.97719 8.49694 5.97719 7.87444 6.59969L3.98944 10.4847C3.47944 10.9947 3.84694 11.8647 4.55944 11.8647H8.76694H13.4394C14.1594 11.8647 14.5194 10.9947 14.0094 10.4847Z" fill="#E53E3E"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="card-stats">
+                <div class="change-badge negative">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.3337 4.67188L4.66699 11.3385" stroke="#E53E3E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.3337 11.3385H4.66699V4.67188" stroke="#E53E3E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>-0.25%</span>
+                </div>
+                <div class="price">$14,291</div>
+              </div>
+              <div class="mini-chart">
+                <svg width="117" height="51" viewBox="0 0 117 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 49.25L8.5 26.25L17 36.75L22 19.25L31 36.75L44.5 2.75L57.5 26.25L72 19.25L83.5 30.75L93.5 6.25L101 19.25H108" stroke="#E53E3E" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <!-- SwiftCard Promo (left column) -->
+          <div class="swift-card-promo promo-tile">
+            <div class="promo-content">
+              <h3>SwiftCard is Coming!</h3>
+              <p>Use your wallet funds to spend anywhere, anytime.</p>
+            </div>
+            <div class="promo-cards">
+              <div class="card-image card-1"></div>
+              <div class="card-image card-2"></div>
+            </div>
+          </div>
+          <!-- SwiftWallet Section -->
+          <section class="wallet-section">
+            <div class="section-header">
+              <h2>SwiftWallet</h2>
+              <button class="view-more-btn">
+                View More
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="#51BE9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="balance-overview">
+              <div class="balance-header">
+                <span>Total Balance (USDT)</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 12C2.5 6.477 6.977 2 12.5 2C18.023 2 22.5 6.477 22.5 12C22.5 17.523 18.023 22 12.5 22C6.977 22 2.5 17.523 2.5 12ZM11 8C11 7.60218 11.158 7.22064 11.4393 6.93934C11.7206 6.65804 12.1022 6.5 12.5 6.5H12.51C12.9078 6.5 13.2894 6.65804 13.5707 6.93934C13.852 7.22064 14.01 7.60218 14.01 8V8.01C14.01 8.40782 13.852 8.78936 13.5707 9.07066C13.2894 9.35196 12.9078 9.51 12.51 9.51H12.5C12.1022 9.51 11.7206 9.35196 11.4393 9.07066C11.158 8.78936 11 8.40782 11 8.01V8ZM12.5 11C12.7652 11 13.0196 11.1054 13.2071 11.2929C13.3946 11.4804 13.5 11.7348 13.5 12V16C13.5 16.2652 13.3946 16.5196 13.2071 16.7071C13.0196 16.8946 12.7652 17 12.5 17C12.2348 17 11.9804 16.8946 11.7929 16.7071C11.6054 16.5196 11.5 16.2652 11.5 16V12C11.5 11.7348 11.6054 11.4804 11.7929 11.2929C11.9804 11.1054 12.2348 11 12.5 11Z" fill="#242E2D"/>
+                </svg>
+              </div>
+              <div class="balance-amount">38,252.02</div>
+            </div>
+
+            <div class="crypto-table">
+              <div class="table-header">
+                <span>Coin</span>
+                <span>Amount</span>
+                <span>Action</span>
+              </div>
+              
+              <div class="crypto-row">
+                <div class="crypto-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="crypto-details">
+                    <div class="crypto-name">BTC</div>
+                    <div class="crypto-full-name">Bitcoin</div>
+                  </div>
+                </div>
+                <div class="crypto-amount">
+                  <div class="amount-primary">195.261589</div>
+                  <div class="amount-secondary">$156,195.25</div>
+                </div>
+                <button class="deposit-btn">Deposit</button>
+              </div>
+
+              <div class="crypto-row">
+                <div class="crypto-info">
+                  <div class="crypto-icon usdt"></div>
+                  <div class="crypto-details">
+                    <div class="crypto-name">USDT</div>
+                    <div class="crypto-full-name">Tether US</div>
+                  </div>
+                </div>
+                <div class="crypto-amount">
+                  <div class="amount-primary">195.261589</div>
+                  <div class="amount-secondary">$156,195.25</div>
+                </div>
+                <button class="deposit-btn">Deposit</button>
+              </div>
+
+              <div class="crypto-row">
+                <div class="crypto-info">
+                  <div class="crypto-icon eth"></div>
+                  <div class="crypto-details">
+                    <div class="crypto-name">ETH</div>
+                    <div class="crypto-full-name">Ethereum</div>
+                  </div>
+                </div>
+                <div class="crypto-amount">
+                  <div class="amount-primary">195.261589</div>
+                  <div class="amount-secondary">$156,195.25</div>
+                </div>
+                <button class="deposit-btn">Deposit</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Profit Chart Section -->
+          <section class="chart-section">
+            <div class="section-header">
+              <h2>SwiftBot Profit Chart</h2>
+              <div class="chart-filters">
+                <button class="filter-btn">1d</button>
+                <button class="filter-btn">1w</button>
+                <button class="filter-btn active">1m</button>
+              </div>
+            </div>
+
+            <div class="profit-summary">
+              <div class="profit-details">
+                <div class="profit-label">Total Profit</div>
+                <div class="profit-amount">
+                  <span class="amount">$35,352.02</span>
+                  <div class="profit-change">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4.66699 4.67188H11.3337V11.3385" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M4.66699 11.3385L11.3337 4.67188" stroke="#165043" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>+23.89%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <div class="legend-color profit"></div>
+                  <span>Profit</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color insurance"></div>
+                  <span>SwiftInsurance</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color hedge"></div>
+                  <span>AutoHedge</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <div class="chart-y-axis">
+                <span>60</span>
+                <span>20</span>
+                <span>-20</span>
+                <span>-60</span>
+              </div>
+              <div class="chart-content">
+                <div class="chart-bars">
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 39px;"></div>
+                    <div class="chart-bar insurance" style="height: 10px;"></div>
+                    <div class="chart-bar hedge" style="height: 25px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 60px;"></div>
+                    <div class="chart-bar insurance" style="height: 16px;"></div>
+                    <div class="chart-bar hedge" style="height: 38px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 77px;"></div>
+                    <div class="chart-bar insurance" style="height: 21px;"></div>
+                    <div class="chart-bar hedge" style="height: 49px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 105px;"></div>
+                    <div class="chart-bar insurance" style="height: 28px;"></div>
+                    <div class="chart-bar hedge" style="height: 66px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 67px;"></div>
+                    <div class="chart-bar insurance" style="height: 18px;"></div>
+                    <div class="chart-bar hedge" style="height: 43px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 39px;"></div>
+                    <div class="chart-bar insurance" style="height: 10px;"></div>
+                    <div class="chart-bar hedge" style="height: 25px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 60px;"></div>
+                    <div class="chart-bar insurance" style="height: 16px;"></div>
+                    <div class="chart-bar hedge" style="height: 38px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 77px;"></div>
+                    <div class="chart-bar insurance" style="height: 21px;"></div>
+                    <div class="chart-bar hedge" style="height: 49px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 105px;"></div>
+                    <div class="chart-bar insurance" style="height: 28px;"></div>
+                    <div class="chart-bar hedge" style="height: 66px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 67px;"></div>
+                    <div class="chart-bar insurance" style="height: 18px;"></div>
+                    <div class="chart-bar hedge" style="height: 43px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 39px;"></div>
+                    <div class="chart-bar insurance" style="height: 10px;"></div>
+                    <div class="chart-bar hedge" style="height: 25px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 60px;"></div>
+                    <div class="chart-bar insurance" style="height: 16px;"></div>
+                    <div class="chart-bar hedge" style="height: 38px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 77px;"></div>
+                    <div class="chart-bar insurance" style="height: 21px;"></div>
+                    <div class="chart-bar hedge" style="height: 49px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 105px;"></div>
+                    <div class="chart-bar insurance" style="height: 28px;"></div>
+                    <div class="chart-bar hedge" style="height: 66px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 67px;"></div>
+                    <div class="chart-bar insurance" style="height: 18px;"></div>
+                    <div class="chart-bar hedge" style="height: 43px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 39px;"></div>
+                    <div class="chart-bar insurance" style="height: 10px;"></div>
+                    <div class="chart-bar hedge" style="height: 25px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 60px;"></div>
+                    <div class="chart-bar insurance" style="height: 16px;"></div>
+                    <div class="chart-bar hedge" style="height: 38px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 77px;"></div>
+                    <div class="chart-bar insurance" style="height: 21px;"></div>
+                    <div class="chart-bar hedge" style="height: 49px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 105px;"></div>
+                    <div class="chart-bar insurance" style="height: 28px;"></div>
+                    <div class="chart-bar hedge" style="height: 66px;"></div>
+                  </div>
+                  <div class="chart-bar-group">
+                    <div class="chart-bar profit" style="height: 67px;"></div>
+                    <div class="chart-bar insurance" style="height: 18px;"></div>
+                    <div class="chart-bar hedge" style="height: 43px;"></div>
+                  </div>
+                </div>
+                <div class="chart-x-axis">
+                  <span>Jan</span>
+                  <span>Feb</span>
+                  <span>Mar</span>
+                  <span>Apr</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bots Section -->
+          <section class="bots-section">
+            <div class="section-header">
+              <h2>Bots</h2>
+              <button class="view-more-btn">
+                View More
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="#51BE9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="bots-list">
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change positive">+13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change negative">-13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change positive">+13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change negative">-13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change positive">+13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+
+              <div class="bot-item">
+                <div class="bot-info">
+                  <div class="crypto-icon btc"></div>
+                  <div class="bot-details">
+                    <div class="bot-name">BTC</div>
+                    <div class="bot-values">
+                      <span class="value-current">551.820</span>
+                      <span class="separator">|</span>
+                      <span class="value-old">362.220</span>
+                    </div>
+                    <div class="bot-indicators">
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator active"></div>
+                      <div class="indicator"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bot-performance">
+                  <div class="performance-change negative">-13.40%</div>
+                  <div class="performance-value">0.12543 ETH</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="route-content.js"></script>
+    <script src="router.js"></script>
+    <script>
+      // Simple interactivity
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelector('.filter-btn.active')?.classList.remove('active');
+          btn.classList.add('active');
+        });
+      });
+
+      // Dropdown functionality
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(dropdown => {
+        dropdown.addEventListener('click', (e) => {
+          e.preventDefault();
+
+          const dropdownId = dropdown.getAttribute('data-dropdown');
+          const submenu = document.getElementById(`${dropdownId}-submenu`);
+
+          // Close other dropdowns
+          document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
+            if (item !== dropdown) {
+              item.classList.remove('open');
+            }
+          });
+
+          document.querySelectorAll('.nav-submenu').forEach(menu => {
+            if (menu !== submenu) {
+              menu.classList.remove('show');
+            }
+          });
+
+          // Toggle current dropdown
+          dropdown.classList.toggle('open');
+          submenu.classList.toggle('show');
+        });
+      });
+
+      // Submenu item selection
+    document.querySelectorAll('.submenu-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        // Remove active class from all submenu items in the same submenu
+        const parentSubmenu = item.closest('.nav-submenu');
+        parentSubmenu.querySelectorAll('.submenu-item').forEach(subItem => {
+          subItem.classList.remove('active');
+        });
+
+        // Add active class to clicked item
+        item.classList.add('active');
+
+        // Handle navigation based on item text
+        const itemText = item.querySelector('span').textContent.trim();
+        if (itemText === 'SwiftWallet') {
+          // Navigate to SwiftWallet page
+          window.location.href = '/wallet/swiftwallet.html';
+        }
+      });
+    });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-item.has-dropdown') && !e.target.closest('.nav-submenu')) {
+          document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
+            item.classList.remove('open');
+          });
+
+          document.querySelectorAll('.nav-submenu').forEach(menu => {
+            menu.classList.remove('show');
+          });
+        }
+      });
+
+      // Profile dropdown functionality
+      const userAvatar = document.getElementById('user-avatar');
+      const profileDropdown = document.getElementById('profile-dropdown');
+
+      userAvatar.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileDropdown.classList.toggle('show');
+      });
+
+      // Close profile dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#user-avatar')) {
+          profileDropdown.classList.remove('show');
+        }
+      });
+
+      // Copy UID functionality
+      document.querySelector('.copy-icon').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const uidValue = document.querySelector('.uid-value').textContent;
+        navigator.clipboard.writeText(uidValue).then(() => {
+          // Optional: Add visual feedback for successful copy
+          console.log('UID copied to clipboard');
+        });
+      });
+
+      // Notification dropdown functionality
+      const notificationBell = document.getElementById('notification-bell');
+      const notificationDropdown = document.getElementById('notification-dropdown');
+      const notificationOverlay = document.getElementById('notification-overlay');
+
+      notificationBell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = notificationDropdown.classList.contains('show');
+
+        // Close other dropdowns first
+        profileDropdown.classList.remove('show');
+
+        if (isOpen) {
+          notificationDropdown.classList.remove('show');
+          notificationOverlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        } else {
+          notificationDropdown.classList.add('show');
+          notificationOverlay.classList.add('show');
+          document.body.classList.add('no-scroll');
+        }
+      });
+
+      // Close notification dropdown when clicking overlay
+      notificationOverlay.addEventListener('click', () => {
+        notificationDropdown.classList.remove('show');
+        notificationOverlay.classList.remove('show');
+        document.body.classList.remove('no-scroll');
+      });
+
+      // Close notification dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#notification-bell')) {
+          notificationDropdown.classList.remove('show');
+          notificationOverlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+
+      // Switch Account modal functionality
+      const switchAccountTrigger = document.getElementById('switch-account-trigger');
+      const switchAccountOverlay = document.getElementById('switch-account-overlay');
+      const switchAccountModal = document.getElementById('switch-account-modal');
+      const modalClose = document.getElementById('modal-close');
+
+      switchAccountTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        // Close profile dropdown first
+        profileDropdown.classList.remove('show');
+
+        // Show switch account modal
+        switchAccountOverlay.classList.add('show');
+        document.body.classList.add('no-scroll');
+      });
+
+      // Close modal when clicking close button
+      modalClose.addEventListener('click', () => {
+        switchAccountOverlay.classList.remove('show');
+        document.body.classList.remove('no-scroll');
+      });
+
+      // Close modal when clicking overlay
+      switchAccountOverlay.addEventListener('click', (e) => {
+        if (e.target === switchAccountOverlay) {
+          switchAccountOverlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && switchAccountOverlay.classList.contains('show')) {
+          switchAccountOverlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        }
+      });
+    </script>
+  </body>
+</html>

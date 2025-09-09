@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwiftCoin - SwiftBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/wallet/swiftwallet-styles.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+  </head>
+  <body>
+    <!-- Modals -->
+    <div data-component-path="/components/modals.html"></div>
+
+    <div class="dashboard-container">
+      <!-- Sidebar (mounted) -->
+      <div data-component-path="/components/sidebar.html"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header (mounted) -->
+        <div data-component-path="/components/header.html"></div>
+
+        <div class="wallet-page-content">
+          <!-- SwiftBot page content (merged from components) -->
+
+  <!-- SwiftBot Balance Section -->
+  <div class="wallet-balance-section">
+    <div class="wallet-section-header">
+      <div class="wallet-title-group">
+        <h2 class="wallet-title">SwiftBot</h2>
+        <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fe14d375ccc371822c8eb5a7807f1c26735989dc6" alt="Info" class="info-icon" />
+      </div>
+    </div>
+
+    <div class="balance-display">
+      <div class="balance-info">
+        <div class="balance-label-row">
+          <span class="balance-label">Total Balance (USDT)</span>
+          <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fe14d375ccc371822c8eb5a7807f1c26735989dc6" alt="Info" class="info-icon" />
+        </div>
+        <div class="balance-value">38,252.02</div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="action-btn secondary">Withdraw</button>
+        <button class="action-btn primary">Deposit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SwiftBot Tab Section -->
+  <div class="wallet-table-section">
+    <div class="component-swiftbot-tabs">
+      <div class="component-tab-navigation">
+        <div class="tab-item active">
+          <span>Transaction History</span>
+          <div class="tab-indicator"></div>
+        </div>
+        <div class="tab-item">
+          <span>Floating Fund</span>
+          <div class="tab-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="tab-panels">
+        <!-- Transaction History Tab -->
+        <div id="swiftbot-transaction-content" class="tab-content active">
+          <!-- Filters (reuse existing component) -->
+          <div data-component-path="/components/filters.html"></div>
+
+          <!-- Transaction Table -->
+          <div class="swiftbot-transaction-table">
+            <!-- Table Header -->
+            <div class="transaction-header">
+              <div class="header-cell">Date & Time</div>
+              <div class="header-cell">Type</div>
+              <div class="header-cell">Amount (USDT)</div>
+              <div class="header-cell text-right">Status</div>
+            </div>
+
+            <!-- Table Body -->
+            <div class="transaction-body">
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">100.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Subscribe Fee</div>
+                <div class="transaction-cell negative">0.50</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row highlighted">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">Transfer In</div>
+                <div class="transaction-cell positive">50.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge pending">Pending</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">Transfer Out</div>
+                <div class="transaction-cell negative">200.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge failed">Failed</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Subscribe Fee</div>
+                <div class="transaction-cell negative">5.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">1,000.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">0.75</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">200.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">500.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+
+              <div class="transaction-row">
+                <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                <div class="transaction-cell">SwiftInvest Income</div>
+                <div class="transaction-cell positive">70.00</div>
+                <div class="transaction-cell text-right">
+                  <span class="status-badge success">Success</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Section -->
+          <div class="swiftbot-pagination">
+            <div class="pagination-info">
+              <span>Showing</span>
+              <div class="pagination-selector">
+                <span class="selector-value">10</span>
+                <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F06514faf93c7f0364e1b3fd3d15c3ae417f4bf97" alt="Dropdown" class="selector-icon" />
+                <div class="selector-dropdown">
+                  <div class="selector-option" data-value="5">5</div>
+                  <div class="selector-option" data-value="10">10</div>
+                  <div class="selector-option" data-value="25">25</div>
+                  <div class="selector-option" data-value="50">50</div>
+                </div>
+              </div>
+              <span>out of 512</span>
+            </div>
+
+            <div class="pagination-controls">
+              <button class="pagination-btn disabled">
+                <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F6ea3f619d4381253e69beab481b47ba12eef8739" alt="Previous" class="pagination-icon" />
+              </button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn">3</button>
+              <span class="pagination-ellipsis">...</span>
+              <button class="pagination-btn">4</button>
+              <button class="pagination-btn">
+                <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F9d3ea2668feb23472fbeadfd4a9d6bc79c62c4ac" alt="Next" class="pagination-icon" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Fund Tab -->
+        <div id="swiftbot-floating-content" class="tab-content">
+          <!-- Floating Fund Filters -->
+          <div class="floating-fund-filters">
+            <div class="transaction-controls">
+              <div class="transaction-filters">
+                <div class="search-container">
+                  <input type="text" placeholder="Search Transaction" class="search-input" />
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/e29aa97a659e3c0044428a730eab276e1facc739?placeholderIfAbsent=true" alt="Search" class="search-icon" />
+                </div>
+
+                <div id="bot-id-filter" class="filter-dropdown" data-filter="bot-id">
+                  <span class="filter-text">Bot ID</span>
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/b38e87e8506811bab0699d11fd956d7804f981ca?placeholderIfAbsent=true" alt="Dropdown" class="filter-icon" />
+                  <div class="filter-menu" aria-hidden="true"></div>
+                </div>
+
+                <div id="month-filter" class="filter-dropdown" data-filter="month">
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/e57e9c5ee0ad950c7e4210c2f27ee5e24e8d8c12?placeholderIfAbsent=true" alt="Calendar" class="filter-icon" />
+                  <span class="filter-text">This Month</span>
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/b38e87e8506811bab0699d11fd956d7804f981ca?placeholderIfAbsent=true" alt="Dropdown" class="filter-dropdown-icon" />
+                  <div class="filter-menu" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <button class="export-button">
+                <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/f72849188fba17cf93d903e8ab1dfcc3b85f5410?placeholderIfAbsent=true" alt="Export" class="export-icon" />
+                <span>Export</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Fund Table -->
+          <div class="floating-fund-table">
+            <!-- Table Header -->
+            <div class="floating-fund-header">
+              <div class="header-cell">Date & Time</div>
+              <div class="header-cell">Amount (USDT)</div>
+              <div class="header-cell">Bot ID</div>
+              <div class="header-cell text-right">Release Date</div>
+            </div>
+
+            <!-- Table Body -->
+            <div class="floating-fund-body">
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">100.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">0.50</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">50.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">200.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">5.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">1,000.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">0.75</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">200.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">500.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+
+              <div class="floating-fund-row">
+                <div class="floating-fund-cell">26/09/2026, 14:35:26</div>
+                <div class="floating-fund-cell">70.00</div>
+                <div class="floating-fund-cell">1INCHUSDT</div>
+                <div class="floating-fund-cell text-right">2026/09/26, 14:35:26</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Fund Pagination -->
+          <div class="floating-fund-pagination">
+            <div class="pagination-info">
+              <span>Showing</span>
+              <div class="pagination-selector">
+                <span class="selector-value">10</span>
+                <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/06514faf93c7f0364e1b3fd3d15c3ae417f4bf97?placeholderIfAbsent=true" alt="Dropdown" class="selector-icon" />
+                <div class="selector-dropdown">
+                  <div class="selector-option" data-value="5">5</div>
+                  <div class="selector-option" data-value="10">10</div>
+                  <div class="selector-option" data-value="25">25</div>
+                  <div class="selector-option" data-value="50">50</div>
+                </div>
+              </div>
+              <span>out of 512</span>
+            </div>
+
+            <div class="pagination-controls">
+              <button class="pagination-btn disabled">
+                <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/3718d211ff07556d64281d9dfda711b0c42feab3?placeholderIfAbsent=true" alt="Previous" class="pagination-icon" />
+              </button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn">3</button>
+              <span class="pagination-ellipsis">...</span>
+              <button class="pagination-btn">4</button>
+              <button class="pagination-btn">
+                <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/020e1d5aaa03a6058f41fdbaa61c75ec1a17890c?placeholderIfAbsent=true" alt="Next" class="pagination-icon" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+        </div>
+      </main>
+    </div>
+
+    <script src="/components/ui-utils.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>

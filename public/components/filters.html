@@ -1,0 +1,48 @@
+<div class="component-filters">
+  <div class="transaction-controls">
+    <div class="transaction-filters">
+      <div class="search-container">
+        <input type="text" placeholder="Search Transaction" class="search-input" />
+        <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fac91ca83cc7447147bdbb8656798e3e566238f20?placeholderIfAbsent=true" alt="Search" class="search-icon" />
+      </div>
+
+      <div id="type-filter" class="filter-dropdown" data-filter="type">
+        <span class="filter-text">All</span>
+        <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F8ab71b115447409e86b970464ab78c88" alt="Filter" class="filter-icon" />
+        <div class="filter-menu" aria-hidden="true"></div>
+      </div>
+
+      <div id="date-filter" class="filter-dropdown" data-filter="date">
+        <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fac5c712d6d8f3b491c40a463404644b1dd2777ed" alt="Calendar" class="filter-icon" />
+        <span class="filter-text">All Dates</span>
+        <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F8ab71b115447409e86b970464ab78c88" alt="Dropdown" class="filter-dropdown-icon" />
+
+        <div class="date-range-picker" aria-hidden="true">
+          <div class="date-presets">
+            <button type="button" class="preset-btn" data-range="today">Today</button>
+            <button type="button" class="preset-btn" data-range="this_week">This Week</button>
+            <button type="button" class="preset-btn" data-range="this_month">This Month</button>
+            <button type="button" class="preset-btn" data-range="last_7">Last 7 Days</button>
+            <button type="button" class="preset-btn" data-range="last_30">Last 30 Days</button>
+            <button type="button" class="preset-btn" data-range="custom">Custom Range</button>
+          </div>
+
+          <div class="date-inputs">
+            <label>From <input type="date" class="date-from" /></label>
+            <label>To <input type="date" class="date-to" /></label>
+          </div>
+
+          <div class="date-actions">
+            <button class="date-apply" disabled>Apply</button>
+            <button class="date-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="export-button">
+      <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Ff72849188fba17cf93d903e8ab1dfcc3b85f5410" alt="Export" class="export-icon" />
+      <span>Export</span>
+    </button>
+  </div>
+</div>

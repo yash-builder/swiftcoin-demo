@@ -1,0 +1,187 @@
+<!-- Header -->
+<header class="main-header">
+  <h1 id="dynamic-page-title">Wallet</h1>
+  <div class="header-controls">
+    <div class="user-avatar" id="user-avatar">
+      <div class="avatar-circle">BY</div>
+      <div class="notification-badge"></div>
+
+      <!-- Profile Dropdown -->
+      <div class="profile-dropdown" id="profile-dropdown">
+        <div class="profile-user-info">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar">
+              <div class="profile-avatar-circle">BY</div>
+              <span class="verify-badge" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.16667 6.25L2.91667 5L2.5 5.41667L4.16667 7.08333L7.5 3.75L7.08333 3.33333L4.16667 6.25Z" fill="#FFF"/>
+                </svg>
+              </span>
+            </div>
+            <div class="profile-details">
+              <div class="profile-email">beth***e@gmail.com</div>
+              <div class="profile-uid-row">
+                <span class="uid-label">UID:</span>
+                <span class="uid-value">66235224</span>
+                <div class="copy-icon">
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2F63900b9078c3b18cf17e100f282f41b1fecb9d82" alt="Copy" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-menu">
+          <div class="profile-menu-item">
+            <img src="/icons/profile-settings.svg" alt="Profile Settings" class="menu-icon" />
+            <span>Profile Settings</span>
+          </div>
+          <div class="profile-menu-item">
+            <img src="/icons/identification.svg" alt="Identification" class="menu-icon" />
+            <span>Identification</span>
+          </div>
+          <div class="profile-menu-item">
+            <img src="/icons/referral.svg" alt="Referral" class="menu-icon" />
+            <span>Referral</span>
+          </div>
+
+          <div class="profile-menu-separator"></div>
+
+          <div class="profile-menu-item" id="switch-account-trigger">
+            <img src="/icons/switch-account.svg" alt="Switch Account" class="menu-icon" />
+            <span>Switch Account</span>
+          </div>
+          <div class="profile-menu-item">
+            <img src="/icons/logout.svg" alt="Log Out" class="menu-icon" />
+            <span>Log Out</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="control-icons">
+      <div class="control-icon" id="notification-bell">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.55566 17.5C8.70195 17.7533 8.91234 17.9637 9.1657 18.11C9.41906 18.2563 9.70645 18.3333 9.999 18.3333C10.2915 18.3333 10.5789 18.2563 10.8323 18.11C11.0857 17.9637 11.296 17.7533 11.4423 17.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.7187 12.7691C2.60984 12.8884 2.538 13.0368 2.51191 13.1962C2.48583 13.3556 2.50663 13.5191 2.57179 13.6669C2.63695 13.8147 2.74365 13.9404 2.87891 14.0286C3.01418 14.1169 3.17218 14.1639 3.3337 14.1641H16.667C16.8285 14.1641 16.9866 14.1172 17.1219 14.0292C17.2573 13.9411 17.3641 13.8155 17.4294 13.6678C17.4948 13.5201 17.5158 13.3566 17.4899 13.1972C17.464 13.0378 17.3924 12.8893 17.2837 12.7699C16.1754 11.6274 15.0004 10.4132 15.0004 6.66406C15.0004 5.33798 14.4736 4.06621 13.5359 3.12853C12.5982 2.19085 11.3265 1.66406 10.0004 1.66406C8.67429 1.66406 7.40252 2.19085 6.46483 3.12853C5.52715 4.06621 5.00037 5.33798 5.00037 6.66406C5.00037 10.4132 3.82453 11.6274 2.7187 12.7691Z" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Notification Dropdown -->
+        <div class="notification-dropdown" id="notification-dropdown">
+          <div class="notification-container">
+            <div class="notification-filter">
+              <div class="search-container">
+                <input type="text" placeholder="Search Transaction" class="search-input" />
+                <div class="search-icon">
+                  <img src="/icons/search.svg" alt="Search" />
+                </div>
+              </div>
+              <div class="filter-icon">
+                <img src="/icons/filter.svg" alt="Filter" />
+              </div>
+            </div>
+
+            <div class="notification-list">
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title accent">Successful Transfer Completed</span>
+                  <span class="notification-time">03:45PM</span>
+                </div>
+                <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+              </div>
+
+              <div class="notification-item highlighted">
+                <div class="notification-header">
+                  <span class="notification-title">Payment Received</span>
+                  <span class="notification-time">03:45PM</span>
+                </div>
+                <div class="notification-description">You've received a payment of 70 USDT.</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">Successful Transfer Completed</span>
+                  <span class="notification-time">Sept 19</span>
+                </div>
+                <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">New Feature: SwiftCard</span>
+                  <span class="notification-time">Sept 17</span>
+                </div>
+                <div class="notification-description">Explore our new Crypto Debit Card</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">Successful Transfer Completed</span>
+                  <span class="notification-time">Sept 14</span>
+                </div>
+                <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">Payment Received</span>
+                  <span class="notification-time">Sept 14</span>
+                </div>
+                <div class="notification-description">You've received a payment of 70 USDT.</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">Successful Transfer Completed</span>
+                  <span class="notification-time">Sept 13</span>
+                </div>
+                <div class="notification-description">Your transfer of 100 USDT is completed.</div>
+              </div>
+
+              <div class="notification-item">
+                <div class="notification-header">
+                  <span class="notification-title">New Feature: SwiftCard</span>
+                  <span class="notification-time">Sept 12</span>
+                </div>
+                <div class="notification-description">Explore our new Crypto Debit Card...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="control-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 12.5V2.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.83301 8.33594L9.99967 12.5026L14.1663 8.33594" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="control-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_10013_17145)">
+            <path d="M10.0003 13.3307C11.8413 13.3307 13.3337 11.8383 13.3337 9.9974C13.3337 8.15645 11.8413 6.66406 10.0003 6.66406C8.15938 6.66406 6.66699 8.15645 6.66699 9.9974C6.66699 11.8383 8.15938 13.3307 10.0003 13.3307Z" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 1.66406V3.33073" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 16.6641V18.3307" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.1084 4.10938L5.2834 5.28438" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.7168 14.7188L15.8918 15.8937" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.66699 10H3.33366" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16.667 10H18.3337" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.2834 14.7188L4.1084 15.8937" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.8918 4.10938L14.7168 5.28438" stroke="#165043" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <defs>
+            <clipPath id="clip0_10013_17145">
+              <rect width="20" height="20" fill="white"/>
+            </clipPath>
+          </defs>
+        </svg>
+      </div>
+      <div class="language-selector">
+        <span>EN</span>
+        <svg width="20" height="10" viewBox="0 0 20 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.9325 2H6.06752C5.6436 2 5.41202 2.49443 5.68341 2.82009L9.61589 7.53907C9.81579 7.77894 10.1842 7.77894 10.3841 7.53907L14.3166 2.82009C14.588 2.49443 14.3564 2 13.9325 2Z" fill="#165043" stroke="#165043" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>

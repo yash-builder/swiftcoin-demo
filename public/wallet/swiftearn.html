@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwiftCoin - SwiftEarn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/wallet/swiftwallet-styles.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+  </head>
+  <body>
+    <!-- Modals -->
+    <div data-component-path="/components/modals.html"></div>
+
+    <div class="dashboard-container">
+      <!-- Sidebar (mounted) -->
+      <div data-component-path="/components/sidebar.html"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header (mounted) -->
+        <div data-component-path="/components/header.html"></div>
+
+        <div class="wallet-page-content">
+          <!-- SwiftEarn Balance Section -->
+          <div class="wallet-balance-section">
+            <div class="wallet-section-header">
+              <div class="wallet-title-group">
+                <h2 class="wallet-title">SwiftEarn</h2>
+                <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/e14d375ccc371822c8eb5a7807f1c26735989dc6?placeholderIfAbsent=true" alt="Info" class="info-icon" />
+              </div>
+            </div>
+
+            <div class="balance-display">
+              <div class="balance-info">
+                <div class="balance-label-row">
+                  <span class="balance-label">Total Balance (USDT)</span>
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/e14d375ccc371822c8eb5a7807f1c26735989dc6?placeholderIfAbsent=true" alt="Info" class="info-icon" />
+                </div>
+                <div class="balance-value">38,252.02</div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="action-btn secondary">Redeem</button>
+                <button class="action-btn primary">Subscribe</button>
+              </div>
+            </div>
+
+            <!-- Additional metrics row -->
+            <div class="swiftearn-metrics">
+              <div class="metric-item">
+                <span class="metric-label">APR</span>
+                <span class="metric-value">6%</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Estimated Annual Return (USDT)</span>
+                <span class="metric-value">38,252.021549</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transaction History Section -->
+          <div class="wallet-table-section">
+            <div class="component-swiftearn-history">
+              <div class="wallet-section-header">
+                <h3 class="section-title">Transaction History</h3>
+              </div>
+
+              <!-- Filters -->
+              <div class="transaction-controls">
+                <div class="transaction-filters">
+                  <div class="search-container">
+                    <input type="text" placeholder="Search Transaction" class="search-input" />
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/72c1b3dbe1303bee4b3a16d5061d307606b68bd8?placeholderIfAbsent=true" alt="Search" class="search-icon" />
+                  </div>
+
+                  <div id="type-filter" class="filter-dropdown" data-filter="type">
+                    <span class="filter-text">Type</span>
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/b38e87e8506811bab0699d11fd956d7804f981ca?placeholderIfAbsent=true" alt="Filter" class="filter-icon" />
+                    <div class="filter-menu" aria-hidden="true"></div>
+                  </div>
+
+                  <div id="date-filter" class="filter-dropdown" data-filter="date">
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/41f64cf1746e375bde7c45a1a6f63a554841d6d7?placeholderIfAbsent=true" alt="Calendar" class="filter-icon" />
+                    <span class="filter-text">This Month</span>
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/b38e87e8506811bab0699d11fd956d7804f981ca?placeholderIfAbsent=true" alt="Dropdown" class="filter-dropdown-icon" />
+                  </div>
+                </div>
+
+                <button class="export-button">
+                  <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/f72849188fba17cf93d903e8ab1dfcc3b85f5410?placeholderIfAbsent=true" alt="Export" class="export-icon" />
+                  <span>Export</span>
+                </button>
+              </div>
+
+              <!-- Transaction Table -->
+              <div class="swiftearn-transaction-table">
+                <!-- Table Header -->
+                <div class="transaction-header">
+                  <div class="header-cell">Date & Time</div>
+                  <div class="header-cell">Type</div>
+                  <div class="header-cell">Amount (USDT)</div>
+                  <div class="header-cell text-right">Status</div>
+                </div>
+
+                <!-- Table Body -->
+                <div class="transaction-body">
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Deposit</div>
+                    <div class="transaction-cell positive">100.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Withdrawal</div>
+                    <div class="transaction-cell negative">0.50</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Profit Distribution</div>
+                    <div class="transaction-cell positive">50.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge pending">Pending</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Daily Earning</div>
+                    <div class="transaction-cell positive">200.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge failed">Failed</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Deposit</div>
+                    <div class="transaction-cell positive">5.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Withdrawal</div>
+                    <div class="transaction-cell negative">1,000.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Deposit</div>
+                    <div class="transaction-cell positive">0.75</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Daily Earning</div>
+                    <div class="transaction-cell positive">200.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Deposit</div>
+                    <div class="transaction-cell positive">500.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+
+                  <div class="transaction-row">
+                    <div class="transaction-cell">26/09/2026, 14:35:26</div>
+                    <div class="transaction-cell">Withdrawal</div>
+                    <div class="transaction-cell negative">70.00</div>
+                    <div class="transaction-cell text-right">
+                      <span class="status-badge success">Success</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pagination -->
+              <div class="swiftearn-pagination">
+                <div class="pagination-info">
+                  <span>Showing</span>
+                  <div class="pagination-selector">
+                    <span class="selector-value">10</span>
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/06514faf93c7f0364e1b3fd3d15c3ae417f4bf97?placeholderIfAbsent=true" alt="Dropdown" class="selector-icon" />
+                    <div class="selector-dropdown">
+                      <div class="selector-option" data-value="5">5</div>
+                      <div class="selector-option" data-value="10">10</div>
+                      <div class="selector-option" data-value="25">25</div>
+                      <div class="selector-option" data-value="50">50</div>
+                    </div>
+                  </div>
+                  <span>out of 512</span>
+                </div>
+
+                <div class="pagination-controls">
+                  <button class="pagination-btn disabled">
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/5ec15252a47ecc280482c589bb1de2cf5a0437fe?placeholderIfAbsent=true" alt="Previous" class="pagination-icon" />
+                  </button>
+                  <button class="pagination-btn active">1</button>
+                  <button class="pagination-btn">2</button>
+                  <button class="pagination-btn">3</button>
+                  <span class="pagination-ellipsis">...</span>
+                  <button class="pagination-btn">4</button>
+                  <button class="pagination-btn">
+                    <img src="https://api.builder.io/api/v1/image/assets/86f3f7a958a1470da953cdc04d59fe49/cda2d11e9aeacb4f4b4a69b044a4aac089169af5?placeholderIfAbsent=true" alt="Next" class="pagination-icon" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/components/ui-utils.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SwiftCoin Wallet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/wallet/swiftwallet-styles.css" />
+    <link rel="stylesheet" href="/components/components.css" />
+  </head>
+  <body>
+    <!-- Notification Overlay and Modals (mounted from components) -->
+    <div data-component-path="/components/modals.html"></div>
+
+    <div class="dashboard-container">
+      <!-- Sidebar (mounted) -->
+      <div data-component-path="/components/sidebar.html"></div>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header (mounted) -->
+        <div data-component-path="/components/header.html"></div>
+
+        <div class="wallet-page-content">
+          <!-- SwiftWallet Section -->
+          <div class="wallet-balance-section">
+            <div class="wallet-section-header">
+              <div class="wallet-title-group">
+                <h2 class="wallet-title">SwiftWallet</h2>
+                <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fe14d375ccc371822c8eb5a7807f1c26735989dc6" alt="Info" class="info-icon" />
+              </div>
+            </div>
+
+            <div class="balance-display">
+              <div class="balance-info">
+                <div class="balance-label-row">
+                  <span class="balance-label">Total Balance (USDT)</span>
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F86f3f7a958a1470da953cdc04d59fe49%2Fe14d375ccc371822c8eb5a7807f1c26735989dc6" alt="Info" class="info-icon" />
+                </div>
+                <div class="balance-value">38,252.02</div>
+              </div>
+
+              <!-- Action buttons (mounted component) -->
+              <div data-component-path="/components/button.html"></div>
+            </div>
+          </div>
+
+          <!-- Wallet Table Section -->
+          <div class="wallet-table-section">
+            <!-- Tab Navigation + Panels (mounted) -->
+            <div data-component-path="/components/tab-group.html"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/components/ui-utils.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>

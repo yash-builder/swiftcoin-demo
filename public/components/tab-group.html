@@ -1,0 +1,23 @@
+<div class="component-tab-group">
+  <div class="component-tab-navigation">
+    <div class="tab-item active">
+      <span>Wallet Listing</span>
+      <div class="tab-indicator"></div>
+    </div>
+    <div class="tab-item">
+      <span>Transaction History</span>
+      <div class="tab-indicator"></div>
+    </div>
+  </div>
+
+  <!-- Tab Panels: Wallet Listing and Transaction History -->
+  <div class="tab-panels">
+    <div id="wallet-listing-content" class="tab-content active">
+      <div data-component-path="/components/table.html"></div>
+    </div>
+
+    <div id="transaction-history-content" class="tab-content">
+      <div data-component-path="/components/transaction-history.html"></div>
+    </div>
+  </div>
+</div>
